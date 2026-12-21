@@ -5,9 +5,9 @@
     "passes": 1,
     "pending": 1,
     "failures": 0,
-    "start": "2026-12-21T14:21:42.672Z",
-    "end": "2026-12-21T14:21:47.799Z",
-    "duration": 5127,
+    "start": "2026-12-21T14:59:56.324Z",
+    "end": "2026-12-21T15:00:02.642Z",
+    "duration": 6318,
     "testsRegistered": 2,
     "passPercent": 100,
     "pendingPercent": 50,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "a96923e6-eaae-4158-aa24-e208db9a9486",
+      "uuid": "5e590f81-578d-4194-9f0c-b1faae3b0edd",
       "title": "",
       "fullFile": "cypress/e2e/assertion.cy.js",
       "file": "cypress/e2e/assertion.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "df5c0fb7-3af2-40b5-91af-c8058041a053",
+          "uuid": "7b5a241e-3a10-4405-8df9-0588ada8fca9",
           "title": "OrangeHRM Login Page Assertions",
           "fullFile": "",
           "file": "",
@@ -38,7 +38,7 @@
               "title": "performs implicit assertions on login page elements and navigation",
               "fullTitle": "OrangeHRM Login Page Assertions performs implicit assertions on login page elements and navigation",
               "timedOut": null,
-              "duration": 3266,
+              "duration": 3947,
               "state": "passed",
               "speed": "fast",
               "pass": true,
@@ -47,8 +47,8 @@
               "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/assertion.cy.js\"\n}",
               "code": "cy.visit(\"https://opensource-demo.orangehrmlive.com/web/index.php/auth/login\");\ncy.url().should(\"include\", \"orangehrmlive.com\").should(\"eq\", \"https://opensource-demo.orangehrmlive.com/web/index.php/auth/login\").should(\"contain\", \"orangehrm\").and(\"not.equal\", \"admin@\");\ncy.title().should(\"include\", \"OrangeHRM\");\ncy.get(\".orangehrm-login-branding > img\", {\n  timeout: 10000\n}).should(\"be.visible\").and(\"exist\");\ncy.get(\"a\").should(\"have.length\", \"5\");\ncy.get(\"input[placeholder='Username']\").type(\"Admin\");\ncy.get(\"input[placeholder='Username']\").should(\"have.value\", \"Admin\");\ncy.get(\"[name='password']\").type(\"admin123\");\ncy.get(\"button[type='submit']\").click();",
               "err": {},
-              "uuid": "c710e6aa-ef38-4175-988d-d45fe16aee8a",
-              "parentUUID": "df5c0fb7-3af2-40b5-91af-c8058041a053",
+              "uuid": "5814a24b-21f8-454a-abb4-f3b89b77ab92",
+              "parentUUID": "7b5a241e-3a10-4405-8df9-0588ada8fca9",
               "isHook": false,
               "skipped": false
             },
@@ -65,22 +65,22 @@
               "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-pending\",\n  \"value\": \"cypress/e2e/assertion.cy.js\"\n}",
               "code": "cy.visit(\"https://opensource-demo.orangehrmlive.com/web/index.php/auth/login\");\ncy.get(\"input[placeholder='Username']\").type(\"Admin\");\ncy.get(\"[name='password']\").type(\"admin123\");\ncy.get(\"button[type='submit']\").click();\nlet expectedName = \"manda user\";\ncy.get(\".oxd-userdropdown-name\").then(x => {\n  let actualName = x.text();\n  // BDD Style\n  expect(actualName).to.equal(expectedName);\n  expect(actualName).to.not.equal(\"expectedName\");\n  // TDD Style\n  assert.equal(actualName, expectedName);\n  assert.notEqual(actualName, \"expectedName\");\n});",
               "err": {},
-              "uuid": "752f8c0a-1434-4943-8309-2f8fc9b439e7",
-              "parentUUID": "df5c0fb7-3af2-40b5-91af-c8058041a053",
+              "uuid": "7b4804be-3fac-48fe-b0f8-698805297d67",
+              "parentUUID": "7b5a241e-3a10-4405-8df9-0588ada8fca9",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "c710e6aa-ef38-4175-988d-d45fe16aee8a"
+            "5814a24b-21f8-454a-abb4-f3b89b77ab92"
           ],
           "failures": [],
           "pending": [
-            "752f8c0a-1434-4943-8309-2f8fc9b439e7"
+            "7b4804be-3fac-48fe-b0f8-698805297d67"
           ],
           "skipped": [],
-          "duration": 3266,
+          "duration": 3947,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
