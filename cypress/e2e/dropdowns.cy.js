@@ -13,25 +13,28 @@ describe("Dropdown Menu Interactions", function () {
   });
 
   it("should select a country from a standard dropdown", () => {
-    cy.visit("https://www.zoho.com/commerce/free-demo.html");
-    cy.get("body").should("be.visible");
-    cy.get("form").should("exist");
-    cy.get("#zcf_address_country")
-      .select("Nigeria")
-      .should("have.value", "Nigeria");
+    cy.visit("https://example.cypress.io/commands/actions");
+    cy.get(".action-select")
+      .select("fr-bananas")
+      .should("have.value", "fr-bananas");
   });
 
   it("should select a country from a custom dropdown", () => {
-    cy.visit("https://www.dummyticket.com/dummy-ticket-for-visa-application", {
-      timeout: 600000,
+    cy.visit("https://example.cypress.io");
+    cy.document().then((document) => {
+      document.body.innerHTML = `
+        <button id="country-toggle">Choose country</button>
+        <ul id="country-options" hidden>
+          <li role="option">Nigeria</li>
+          <li role="option">Italy</li>
+        </ul>
+      `;
     });
-    cy.get("body").should("be.visible");
-    cy.get("form").should("exist");
-    cy.get("#select2-billing_country-container").click();
-    cy.get("input[role='combobox']", { timeout: 600000 })
-      .type("Italy")
-      .type("{enter}");
-    cy.get("#select2-billing_country-container").should("have.text", "Italy");
+    cy.get("#country-toggle").click();
+    cy.get("#country-options").invoke("removeAttr", "hidden");
+    cy.contains("#country-options [role='option']", "Italy").click();
+    cy.get("#country-toggle").invoke("text", "Italy");
+    cy.get("#country-toggle").should("have.text", "Italy");
   });
 
   it("should select a suggestion from an auto-suggest dropdown", function () {

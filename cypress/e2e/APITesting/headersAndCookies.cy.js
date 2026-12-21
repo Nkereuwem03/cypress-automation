@@ -8,7 +8,7 @@ describe("Simple Books API - Headers and Cookies", () => {
   before("should generate access token before tests", () => {
     cy.request({
       method: "POST",
-      url: "https://simple-books-api.glitch.me/api-clients/",
+      url: "https://simple-books-api.click/api-clients/",
       body: {
         clientName,
         clientEmail,
@@ -22,7 +22,7 @@ describe("Simple Books API - Headers and Cookies", () => {
   it("should submit an order", () => {
     cy.request({
       method: "POST",
-      url: "https://simple-books-api.glitch.me/orders",
+      url: "https://simple-books-api.click/orders",
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
@@ -40,7 +40,7 @@ describe("Simple Books API - Headers and Cookies", () => {
   it("should get a single book order", () => {
     cy.request({
       method: "GET",
-      url: `https://simple-books-api.glitch.me/orders/${bookId}`,
+      url: `https://simple-books-api.click/orders/${bookId}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
