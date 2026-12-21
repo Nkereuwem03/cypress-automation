@@ -4,7 +4,6 @@ module.exports = defineConfig({
 
   reporter: 'cypress-mochawesome-reporter',
   video: true,
-  videoUploadOnPasses: false,
   retries: {
     runMode: 3,
     openMode: 3,
