@@ -41,7 +41,7 @@ jobs:
 
       - name: Run Cypress tests
         id: run-cypress
-        run: npx cypress run --browser chrome
+        run: npx cypress run --browser electron
 
       - name: Upload mochawesome reports
         id: upload-reports
