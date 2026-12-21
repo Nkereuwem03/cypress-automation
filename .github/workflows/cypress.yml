@@ -22,7 +22,8 @@ jobs:
           channel: '#workflows'
           status: starting
           message: 'Cypress tests are starting...'
-        if: always()
+        if: ${{ always() && env.SLACK_WEBHOOK_URL != '' }}
+        continue-on-error: true
 
       - name: Checkout code
         id: checkout
@@ -32,7 +33,7 @@ jobs:
         id: setup-node
         uses: actions/setup-node@v4.4.0
         with:
-          node-version: '16'
+          node-version: '20'
 
       - name: Install dependencies
         id: install-deps
@@ -66,7 +67,8 @@ jobs:
           channel: '#workflows'
           status: ${{ job.status }}
           steps: ${{ toJson(steps) }}
-        if: always()
+        if: ${{ always() && env.SLACK_WEBHOOK_URL != '' }}
+        continue-on-error: true
 
       - name: Notify completion and clean up 
         id: notify-completion
